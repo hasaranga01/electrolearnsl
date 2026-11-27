@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ElectroLearn makes electronics easier with beginner-friendly lessons, examples and quizzes.">
+  <title>ElectroLearn | Learn Electronics the Easy Way</title>
+  <style>
+    :root{--navy:#12345a;--blue:#1769aa;--sky:#eaf4ff;--ink:#172b45;--muted:#60738a;--line:#e2eaf2;--white:#fff;--green:#16845b}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.35rem;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+    .brand span{color:var(--blue)}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#42566e;font-size:.95rem}
+    .navlinks a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;padding:11px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--navy)}
+    .menu{display:none;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:1.1rem}
+    .hero{background:linear-gradient(120deg,#f2f8ff 0%,#e7f2ff 58%,#f8fbff 100%);padding:76px 0 70px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:46px}
+    .eyebrow{display:inline-block;background:#dcecff;color:#15558c;padding:6px 12px;border-radius:30px;font-size:.82rem;font-weight:800;letter-spacing:.3px}
+    h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:18px 0}
+    .hero p{font-size:1.1rem;color:#52677e;max-width:570px;margin:0 0 26px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.secondary{background:white;color:var(--blue);border:1px solid #c7dbee}
+    .hero-note{margin-top:20px;font-size:.88rem;color:#64788e}
+    .hero-art{min-height:330px;position:relative;display:grid;place-items:center}
+    .circuit-card{width:min(390px,100%);background:white;border:1px solid #dce8f4;border-radius:24px;padding:28px;box-shadow:0 24px 65px rgba(28,75,120,.13);position:relative}
+    .chip{width:120px;height:120px;margin:0 auto 20px;border-radius:22px;background:linear-gradient(145deg,#1d76bd,#12345a);display:grid;place-items:center;color:white;font-size:2.5rem;box-shadow:inset 0 0 0 8px rgba(255,255,255,.12)}
+    .chip:after{content:"";position:absolute;width:166px;height:166px;border:2px dashed #9bc5ee;border-radius:28px;z-index:-1}
+    .circuit-card h3{text-align:center;color:var(--navy);margin:0 0 5px}
+    .circuit-card p{text-align:center;color:var(--muted);font-size:.9rem;margin:0}
+    .mini-row{display:flex;gap:9px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+    .mini-row span{background:#f0f6fc;border:1px solid #e0ebf5;border-radius:8px;padding:6px 10px;font-size:.78rem;color:#45627f}
+    section{padding:70px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 34px}
+    .section-head h2{font-size:2rem;letter-spacing:-.8px;color:var(--navy);margin:0 0 8px}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--line);border-radius:16px;padding:23px;background:white;box-shadow:0 7px 22px rgba(20,55,90,.04)}
+    .icon{width:48px;height:48px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:1.45rem;margin-bottom:15px}
+    .card h3{margin:0 0 7px;color:var(--navy);font-size:1.12rem}
+    .card p{margin:0;color:var(--muted);font-size:.94rem}
+    .card a{display:inline-block;color:var(--blue);font-weight:700;margin-top:15px;font-size:.9rem}
+    .why{background:#f7faff}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+    .why-box{background:white;border:1px solid var(--line);padding:26px;border-radius:18px}
+    .why-box h3{margin:0 0 14px;color:var(--navy)}
+    .check{display:flex;gap:10px;margin:12px 0;color:#52677e}
+    .check b{color:var(--green)}
+    .quiz{max-width:720px;margin:auto;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 35px rgba(20,55,90,.06)}
+    .quiz h3{margin-top:0;color:var(--navy)}
+    .answers{display:grid;gap:10px;margin:18px 0}
+    .answer{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+    .answer:hover{border-color:#83b5e4;background:#f6fbff}
+    .answer.selected{border-color:var(--blue);background:#edf6ff}
+    #feedback{font-weight:700;min-height:28px;margin:12px 0}
+    .cta{background:var(--navy);color:white;text-align:center;padding:55px 20px}
+    .cta h2{font-size:2rem;margin:0 0 8px}
+    .cta p{color:#d5e5f5;margin:0 auto 20px;max-width:600px}
+    .cta .btn{background:white;color:var(--navy)}
+    footer{padding:28px 0;color:#6a7d91;font-size:.88rem}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:780px){.hero-grid,.why-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:270px}.cards{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:white;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}}
+    @media(max-width:520px){.cards{grid-template-columns:1fr}section{padding:54px 0}h1{letter-spacing:-1.3px}.quiz{padding:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">Electro<span>Learn</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#topics">Topics</a><a href="#how">How it works</a><a href="#quiz">Quick quiz</a>
+      </div>
+      <a class="nav-cta" href="#topics">Start learning</a>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">A FRIENDLY PLACE TO START</span>
+        <h1>Learn Electronics<br>the Easy Way.</h1>
+        <p>Understand the basics of electronics with simple explanations, practical examples and short quizzes. Start with the fundamentals and build your confidence one topic at a time.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#topics">Explore topics</a>
+          <a class="btn secondary" href="#quiz">Try a quick quiz</a>
+        </div>
+        <div class="hero-note">Beginner-friendly • Learn at your own pace • Free starter lessons</div>
+      </div>
+      <div class="hero-art">
+        <div class="circuit-card">
+          <div class="chip">ϟ</div>
+          <h3>Electronics, made simpler</h3>
+          <p>Small lessons. Clear examples. Better understanding.</p>
+          <div class="mini-row"><span>Voltage</span><span>Current</span><span>Resistance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Explore the fundamentals</h2>
+        <p>Start with the building blocks of electronics. Each topic can grow into a full lesson library as the platform develops.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">⚡</div><h3>Voltage</h3><p>Learn what voltage means, how it is measured and why it matters in a circuit.</p><a href="#quiz">Practice the basics →</a></article>
+        <article class="card"><div class="icon">🔌</div><h3>Current</h3><p>Understand electric current, the flow of charge and the unit called the ampere.</p><a href="#quiz">Practice the basics →</a></article>
+        <article class="card"><div class="icon">〰️</div><h3>Resistance</h3><p>Discover how resistance affects current and how resistors are used in circuits.</p><a href="#quiz">Practice the basics →</a></article>
+        <article class="card"><div class="icon">🧩</div><h3>Ohm’s Law</h3><p>Connect voltage, current and resistance with one of the most useful circuit formulas.</p><a href="#quiz">Practice the basics →</a></article>
+        <article class="card"><div class="icon">🔋</div><h3>Electronic Components</h3><p>Get introduced to resistors, capacitors, diodes, LEDs and other common components.</p><a href="#quiz">Practice the basics →</a></article>
+        <article class="card"><div class="icon">📐</div><h3>Simple Circuits</h3><p>Explore circuit symbols, series and parallel connections, and basic circuit diagrams.</p><a href="#quiz">Practice the basics →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="how">
+    <div class="wrap why-grid">
+      <div>
+        <div class="section-head" style="text-align:left;margin:0 0 18px">
+          <h2>Build your understanding step by step</h2>
+          <p>You don't need to know everything before you begin. Learn one idea, see an example, then check what you've understood.</p>
+        </div>
+        <a class="btn" href="#quiz">Test your knowledge</a>
+      </div>
+      <div class="why-box">
+        <h3>Your learning path</h3>
+        <div class="check"><b>✓</b><span>Read a short, beginner-friendly explanation.</span></div>
+        <div class="check"><b>✓</b><span>See how the idea works in a simple example.</span></div>
+        <div class="check"><b>✓</b><span>Answer a few practice questions.</span></div>
+        <div class="check"><b>✓</b><span>Move on when you're ready.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Try a quick electronics quiz</h2>
+        <p>A small first step. Choose one answer to check your understanding.</p>
+      </div>
+      <div class="quiz">
+        <h3>What is the unit used to measure electric current?</h3>
+        <div class="answers" id="answers">
+          <button class="answer" data-correct="false">Volt (V)</button>
+          <button class="answer" data-correct="true">Ampere (A)</button>
+          <button class="answer" data-correct="false">Ohm (Ω)</button>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+        <button class="btn" id="reset" type="button">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to learn electronics?</h2>
+      <p>Start with the fundamentals and grow your knowledge one lesson at a time.</p>
+      <a class="btn" href="#topics">Explore learning topics</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><strong style="color:#12345a">ElectroLearn</strong> — Learn Electronics the Easy Way</div>
+    <div>© <span id="year"></span> ElectroLearn. Learning made clearer.</div>
+  </div>
+</footer>
+<script>
+  const menu=document.getElementById('menu');
+  const nav=document.getElementById('navlinks');
+  menu.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const answers=[...document.querySelectorAll('.answer')];
+  const feedback=document.getElementById('feedback');
+  answers.forEach(btn=>btn.addEventListener('click',()=>{
+    answers.forEach(a=>a.classList.remove('selected'));
+    btn.classList.add('selected');
+    feedback.textContent=btn.dataset.correct==='true'?'Correct! Electric current is measured in amperes (A).':'Not quite. The correct answer is Ampere (A). Try again!';
+    feedback.style.color=btn.dataset.correct==='true'?'#16845b':'#b45309';
+  }));
+  document.getElementById('reset').addEventListener('click',()=>{
+    answers.forEach(a=>a.classList.remove('selected'));
+    feedback.textContent='';
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+<section style="padding:40px 20px;text-align:center;background:#eef6ff;">
+  <h2>Free Electronics Study Notes</h2>
+  <p>Download our beginner-friendly Basic Electronics notes.</p>
+  <a href="ElectroLearn_Basic_Electronics_Notes.pdf"
+     download
+     style="display:inline-block;padding:14px 24px;background:#1769aa;color:white;text-decoration:none;border-radius:8px;font-weight:bold;">
+    Download Free PDF
+  </a>
+</section>
+</body>
+</html>
